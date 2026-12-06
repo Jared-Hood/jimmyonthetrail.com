@@ -55,6 +55,12 @@ export const pages = {
       "Interactive map of Jimmy's 2022 Appalachian Trail thru-hike: every stop from Springer Mountain, Georgia to Mt Katahdin, Maine, mapped by Adventure Mapper.",
     slug: 'map',
   },
+  oldMap: {
+    name: 'Original Trail Map',
+    title: 'The Original 2022 Appalachian Trail Map',
+    description: 'Explore the map that inspired Adventure Mapper. Follow Jimmy’s numbered stops along the Appalachian Trail and open his journal entries from the 2022 hike.',
+    slug: 'old-map',
+  },
   wishes: {
     name: 'Well Wishes',
     ogImage: { path: '/og/wishes.jpg', alt: 'Well Wishes: Jimmy on the Trail. Jimmy with three people and two dogs on a wooden overlook.' },

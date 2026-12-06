@@ -23,6 +23,9 @@
 /map
   Cache-Control: no-cache
 
+/old-map
+  Cache-Control: no-cache
+
 /wishes
   Cache-Control: no-cache
 

@@ -2,13 +2,14 @@
 /**
  * Full-screen photo viewer shared by the gallery and day pages. It opens for any link with
  * data-lightbox-index (href = full image, data-srcset = sizes, alt from the link's <img>).
- * Swipe on touch, arrow keys, Escape, caption from the alt text, "Photo N of M" counter;
+ * Swipe on touch, arrow keys, Escape, "Photo N of M" counter (the photo keeps its alt text);
  * focus stays inside while open and returns to the thumbnail afterwards.
  */
 ---
 
 <dialog
   id="lightbox"
+  aria-label="Photo viewer"
   aria-labelledby="lightbox-title"
   class="m-0 h-dvh max-h-none w-screen max-w-none bg-ink-900 p-0 text-cream backdrop:bg-ink-900/80"
 >
@@ -33,7 +34,6 @@
         draggable="false"
         class="min-h-0 max-w-full flex-1 object-contain transition-opacity duration-200"
       />
-      <figcaption id="lightbox-caption" class="max-w-xl px-4 text-center text-sm text-cream-200"></figcaption>
       <button
         type="button"
         data-prev
@@ -58,7 +58,6 @@
   const dialog = document.getElementById('lightbox') as HTMLDialogElement | null;
   const image = document.getElementById('lightbox-image') as HTMLImageElement | null;
   const counter = document.getElementById('lightbox-count');
-  const caption = document.getElementById('lightbox-caption');
   const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-lightbox-index]'));
 
   // Without <dialog> support the links simply open the full-size image.
@@ -87,7 +86,6 @@
       image.srcset = link.dataset.srcset ?? '';
       image.src = link.href;
       image.alt = alt;
-      if (caption) caption.textContent = alt;
       if (counter) counter.textContent = `Photo ${current + 1} of ${links.length}`;
       preload(current + 1);
       preload(current - 1);

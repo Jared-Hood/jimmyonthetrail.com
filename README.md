@@ -61,6 +61,7 @@ serves `dist/` with `wrangler dev`, the same way Cloudflare does.
 | `/blog` | `src/pages/blog/index.astro`: day cards grouped by state, with search |
 | `/blog/0` … `/blog/157` | `src/pages/blog/[day].astro`, one page per day. Day 0 (the approach trail) has a page but is left out of the blog list |
 | `/map` | `src/pages/map.astro`: Adventure Mapper embed (`src/components/TrailMap.astro`) |
+| `/old-map` | The original map’s numbered pins and trail centerline, with USGS topography and links to the daily journal |
 | `/wishes` | `src/pages/wishes.astro`: the guestbook, frozen as static |
 | `/gallery` | `src/pages/gallery.astro`: masonry rows (`src/lib/galleryRows.ts`) |
 | 404 | `src/pages/404.astro` (noindex) |
